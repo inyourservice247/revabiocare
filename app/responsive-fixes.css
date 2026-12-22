@@ -131,3 +131,7 @@ h2{font-size:clamp(2.25rem,3.2vw,3.25rem);line-height:1.08}
 @media(max-width:780px){
   .header .nav .mobile-nav-cta{background:var(--gold);text-align:center}
 }
+
+.reva-mark{display:block;width:clamp(188px,18vw,244px);aspect-ratio:1080/263;background:url('/reva-biocare.svg') left center/contain no-repeat}
+@media(min-width:781px) and (max-width:990px){.reva-mark{width:clamp(138px,18vw,176px)}}
+@media(max-width:780px){.reva-mark{width:min(54vw,205px)}}

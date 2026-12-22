@@ -1,9 +1,9 @@
 .office-card{display:grid;grid-template-columns:58% 42%;background:var(--white);border-radius:28px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 40px #12333309}
-.office-card>section,.office-card aside{min-width:0;padding:clamp(24px,3.2vw,48px);align-self:center}
+.office-card>section,.office-card aside{min-width:0;padding:clamp(24px,3.2vw,48px);align-self:start}
 .office-card aside{align-self:stretch;background:var(--ivory);border-radius:34px 0 0 34px;color:var(--teal)}
 
-.office-card h2{font-size:clamp(1.8rem,3vw,2.35rem)}
-.office-card h2:after{content:"";display:block;background:var(--gold);height:3px;width:52px;margin:14px 0}
+.office-page .office-card :is(h1,h2){font-size:clamp(1.8rem,3vw,2.35rem);line-height:1.12;text-transform:none;margin:0;letter-spacing:-.035em}
+.office-card :is(h1,h2):after{content:"";display:block;background:var(--gold);height:3px;width:52px;margin:14px 0}
 .office-card address{font-style:normal}
 .office-card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0}
 .office-card dt{font-weight:600}

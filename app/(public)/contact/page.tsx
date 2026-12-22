@@ -103,7 +103,7 @@ function ContactForm() {
   return (
     <div className="shell contact-page office-page">
       <div className="office-card"><section>
-      <h2>Enquiry details</h2>
+      <h1>Send Your Requirements</h1>
       <form className="form contact-form" onSubmit={submit} noValidate aria-busy={status === 'sending'}>
         <div className="form-field">
           <label htmlFor="enquiry-name">Full name *</label>
@@ -188,13 +188,6 @@ function ContactForm() {
 export default function Contact() {
   return (
     <main>
-      <section className="page-hero">
-        <div className="shell">
-          <p className="eyebrow">Contact</p>
-          <h1>Send a requirement</h1>
-          <p className="lede">Tell us what you need and how to reach you.</p>
-        </div>
-      </section>
       <Suspense fallback={null}><ContactForm /></Suspense>
     </main>
   );
