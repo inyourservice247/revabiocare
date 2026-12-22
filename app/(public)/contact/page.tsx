@@ -18,19 +18,7 @@ async function fingerprint(form: FormData) {
     .map((key) => normalize(String(form.get(key) || ''), key === 'email'))
     .join('\n');
   const bytes = new TextEncoder().encode(content);
-  const summary = [['Company','company'],['Product','product'],['Quantity','quantity']]
-      .map(([label,key]) => {
-        const value = String(data.get(key) || '').trim();
-        data.delete(key);
-        return value ? label + ': ' + value : '';
-      }).filter(Boolean);
-    const message = [...summary, requirement.trim()].filter(Boolean).join('\n');
-    if (message.length < 10 || message.length > 4000) {
-      setFieldErrors({requirement:'Please provide 10–4,000 characters in total for the enquiry.'});
-      return;
-    }
-    data.set('requirement', message);
-    const hash = await crypto.subtle.digest('SHA-256', bytes);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
@@ -69,6 +57,18 @@ function ContactForm() {
     }
     setFieldErrors({});
     const data = new FormData(form);
+    const summary = [['Company','company'],['Product','product'],['Quantity','quantity']]
+      .map(([label,key]) => {
+        const value = String(data.get(key) || '').trim();
+        data.delete(key);
+        return value ? label + ': ' + value : '';
+      }).filter(Boolean);
+    const message = [...summary, requirement.trim()].filter(Boolean).join('\n');
+    if (message.length < 10 || message.length > 4000) {
+      setFieldErrors({requirement:'Please provide 10–4,000 characters in total for the enquiry.'});
+      return;
+    }
+    data.set('requirement', message);
     const hash = await fingerprint(data);
     const sent: Record<string, number> = JSON.parse(sessionStorage.getItem(submittedKey) || '{}');
     if (sent[hash]) {
