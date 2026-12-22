@@ -89,12 +89,12 @@ function Navigation({ links }: { links: string[][] }) {
             {name}
           </Link>
         ))}
-        <Link className={`mobile-nav-cta ${isActive('/contact') ? 'active' : ''}`} href={pathname === '/contact' ? '/' : '/contact'} onClick={() => closeMenu()}>
-          {pathname === '/contact' ? 'Home' : 'Send a Requirement'}
+        <Link className="mobile-nav-cta" href="/contact" aria-current={isActive('/contact') ? 'page' : undefined} onClick={() => closeMenu()}>
+          Send a Requirement
         </Link>
       </nav>
-      <Link className={`button header-cta ${isActive('/contact') ? 'active' : ''}`} href={pathname === '/contact' ? '/' : '/contact'}>
-        {pathname === '/contact' ? 'Home' : 'Send a Requirement'}
+      <Link className="button header-cta" href="/contact" aria-current={isActive('/contact') ? 'page' : undefined}>
+        Send a Requirement
       </Link>
       {open && <div className="menu-backdrop" aria-hidden="true" onClick={() => closeMenu()} />}
     </>

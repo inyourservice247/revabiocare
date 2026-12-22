@@ -101,10 +101,9 @@ function ContactForm() {
   };
 
   return (
-    <main className="shell page contact-page office-page">
+    <div className="shell contact-page office-page">
       <div className="office-card"><section>
-      <h1>Send your requirements</h1>
-      <p className="lede">Tell us what you need and how to reach you.</p>
+      <h2>Enquiry details</h2>
       <form className="form contact-form" onSubmit={submit} noValidate aria-busy={status === 'sending'}>
         <div className="form-field">
           <label htmlFor="enquiry-name">Full name *</label>
@@ -182,10 +181,21 @@ function ContactForm() {
           <a href="https://maps.app.goo.gl/Wt7FqfcFiMRmmreR8" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
         </div>
       </aside></div>
-    </main>
+    </div>
   );
 }
 
 export default function Contact() {
-  return <Suspense fallback={null}><ContactForm /></Suspense>;
+  return (
+    <main>
+      <section className="page-hero">
+        <div className="shell">
+          <p className="eyebrow">Contact</p>
+          <h1>Send a requirement</h1>
+          <p className="lede">Tell us what you need and how to reach you.</p>
+        </div>
+      </section>
+      <Suspense fallback={null}><ContactForm /></Suspense>
+    </main>
+  );
 }

@@ -121,3 +121,13 @@ h2{font-size:clamp(2.25rem,3.2vw,3.25rem);line-height:1.08}
   .hero-actions{margin-top:20px;gap:8px}
   .hero-actions .button{padding-inline:8px;font-size:10px}
 }
+
+@media(min-width:781px) and (max-width:990px){
+  .header .bar{gap:12px}
+  .header .nav{gap:12px;font-size:11px;letter-spacing:.035em}
+  .header .brand{font-size:11px;letter-spacing:.12em}
+  .header .header-cta{font-size:11px;padding:10px;letter-spacing:.04em}
+}
+@media(max-width:780px){
+  .header .nav .mobile-nav-cta{background:var(--gold);text-align:center}
+}
