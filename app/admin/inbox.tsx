@@ -4,7 +4,7 @@ import {createPortal} from 'react-dom'
 import Icon from './desk-icon'
 import Controls from './controls'
 type Row={id:string;name:string;email:string;phone:string;note:string;product:string;qty:string;state:string;read:boolean;date:string}
-const stages=['New','Follow-up','Quoted','Ordered','Closed']
+const stages=['New','Follow-up','Quoted','Ordered','Closed','Contacted']
 const day=(date:string)=>new Date(date).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'})
 const time=(date:string)=>new Date(date).toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})
 const key=(s:string)=>s.trim().replace(/\s+/g,' ').toLowerCase()
@@ -75,9 +75,9 @@ export default function Desk({initial,products,inbox,query}:{initial:Row[];produ
  <div className="line"><span className="k">{current?'Enquiry details':'Notifications'}</span><button aria-label="Close" disabled={busy} onClick={()=>dlg.current?.close()}><Icon k="x"/></button></div>
  {current?<form key={current.id} onSubmit={e=>{e.preventDefault();const form=new FormData(e.currentTarget);const product=String(form.get('product')).trim(),state=String(form.get('state'));if(state==='Ordered'&&!product){setError('Enter a product to confirm this order.');return}void update(current,{state,product,isRead:true})}}>
  <h2>{current.name}</h2><Copy label="email" value={current.email}/><Copy label="phone" value={current.phone}/><small>{day(current.date)} · {time(current.date)} IST</small>
- <div className="note">{current.note}</div>
+ <div className="note">{current.note}</div><a href={"/admin/follow-ups?id="+current.id} style={{display:"block",marginBottom:15,textDecoration:"underline"}}>Manage enquiry &amp; follow-ups →</a>
  <label htmlFor="product">Product for reporting</label><input id="product" name="product" list="names" defaultValue={current.product} maxLength={4000} placeholder="Start typing a product name"/><datalist id="names">{products.map((n,i)=><option key={i} value={n}/>)}</datalist>
- <label style={{marginTop:14}} htmlFor="state">Enquiry status</label><select id="state" name="state" defaultValue={current.state}>{stages.map(s=><option key={s}>{s}</option>)}</select>
+ <label style={{marginTop:14}} htmlFor="state">Enquiry status · Ordered and Closed clear reminders</label><select id="state" name="state" defaultValue={current.state}>{stages.map(s=><option key={s}>{s}</option>)}</select>
  <div className="line"><button type="button" className="outline" disabled={busy} onClick={()=>update(current,{isRead:false})}>Mark unread</button><button className="primary" disabled={busy}>{busy?'Saving…':'Save changes'}</button></div></form>:
  <><h2>Unread enquiries</h2>{!unread.length&&'All caught up.'}{unread.map(r=><button className="listbtn" key={r.id} onClick={()=>open(r)}>{r.name}<Icon k="right"/></button>)}<div className="notify"><Controls/></div></>}
  {error&&<p role="alert" className="error">{error}</p>}</dialog></main>
