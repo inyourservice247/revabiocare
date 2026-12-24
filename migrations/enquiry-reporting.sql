@@ -1,0 +1,1 @@
+ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS workflow_status text NOT NULL DEFAULT 'New' CHECK (workflow_status IN ('New','Follow-up','Quoted','Ordered','Closed')), ADD COLUMN IF NOT EXISTS admin_product text;

@@ -1,1 +1,15 @@
-import Link from'next/link';import{redirect}from'next/navigation';import{hasSession}from'@/lib/server/auth';import{db}from'@/lib/server/db';import Controls from'./controls';import ReadToggle from'./read-toggle';export const metadata={robots:{index:false,follow:false}};export default async function Admin({searchParams}:{searchParams:Promise<{q?:string}>}){if(!await hasSession())redirect('/admin/login');const q=(await searchParams).q?.trim()||'',sql=db(),rows=q?await sql`SELECT id,name,email,is_read,created_at FROM enquiries WHERE name ILIKE ${'%'+q+'%'} OR email ILIKE ${'%'+q+'%'} OR phone ILIKE ${'%'+q+'%'} OR requirement ILIKE ${'%'+q+'%'} ORDER BY created_at DESC`:await sql`SELECT id,name,email,is_read,created_at FROM enquiries ORDER BY created_at DESC`;return <main className="admin"><Controls/><h1>Enquiry Admin Dashboard</h1><form><input name="q" defaultValue={q} placeholder="Search enquiries"/><button className="button">Search</button></form>{rows.map((x:any)=><div className={'row '+(!x.is_read?'unread':'')} key={x.id}><div><Link href={'/admin/enquiries/'+x.id}>{x.name}</Link><br/><small>{x.email} · {new Date(x.created_at).toLocaleString()}</small></div><div><span>{x.is_read?'Read':'Unread'} </span><ReadToggle id={x.id} initial={x.is_read}/></div></div>)}</main>}
+import {redirect} from 'next/navigation'
+import {hasSession} from '@/lib/server/auth'
+import {db} from '@/lib/server/db'
+import Desk from './inbox'
+export default async function Admin({searchParams}:{searchParams:Promise<{view?:string;q?:string}>}){
+ if(!await hasSession())redirect('/admin/login')
+ const params=await searchParams,sql=db()
+ const [rows,products]=await Promise.all([sql`select id,name,email,phone,requirement,created_at,is_read,workflow_status,admin_product from enquiries order by created_at desc`,sql`select name from products order by name`])
+ const records=rows.map(x=>{
+ const text=String(x.requirement)
+ const product=x.admin_product??(text.match(/^Product:[ \t]*([^\r\n]+)/im)?.[1]||text.match(/^Enquiry for[ \t]+([^\r\n]+)/im)?.[1]||'').trim()
+ return {id:x.id,name:x.name,email:x.email,phone:x.phone,note:text,product,qty:text.match(/^Quantity:[ \t]*([^\r\n]+)/im)?.[1]||'',state:x.workflow_status,read:x.is_read,date:new Date(x.created_at).toISOString()}
+ })
+ return <Desk initial={records} products={products.map(p=>String(p.name))} inbox={params.view==='inbox'} query={params.q||''}/>
+}
