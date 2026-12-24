@@ -6,3 +6,4 @@
 
 
 .next h2, .next button:not(.gold){color:white}.req b{white-space:normal}.req p{white-space:pre-line}.demo{white-space:nowrap}.entry span{min-width:0}.content{min-width:0}.next h2,.next p{color:white}dialog:not([open]){display:none}dialog{margin:auto;background:white}.heading h1,.card h2,dialog h2{color:#123333}.row{flex-wrap:wrap}header{position:static}.info .border{flex-shrink:0}.primary{color:white}.next .gold{color:#123333} [role=alert]{color:#ad4032}.toast[role=alert]{color:white}}
+.followDesk .card::before{content:none}.followDesk .req .eyebrow{margin-bottom:8px}.followDesk .back{flex-wrap:wrap}.followDesk .next button{white-space:normal}
